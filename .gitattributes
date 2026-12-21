@@ -1,0 +1,6 @@
+* text=auto eol=lf
+src/** -text
+packages/*.zip binary
+media/*.webp binary
+media/*.png binary
+performance/status/*.log -text

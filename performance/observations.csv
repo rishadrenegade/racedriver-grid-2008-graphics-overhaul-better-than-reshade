@@ -1,0 +1,4 @@
+stage,platform,scene,reported_fps,baseline_fps,measured_cost_percent,source,notes
+Roads 05,RTX 3050 Laptop 4GB,unspecified,about 60,,,tester observation,Reported during Phase 5
+Before Light 12,RTX 3050 Laptop 4GB,unspecified,over 60,,,tester observation,No exact build or frame-time trace
+Final 22,RTX 3050 Laptop 4GB,unspecified,,,,pending,No paired runs available

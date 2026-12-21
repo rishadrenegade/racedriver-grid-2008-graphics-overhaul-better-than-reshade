@@ -1,0 +1,32 @@
+Prepared   d3d9.dll
+Already set   @Documents
+Prepared   hardwaresettings/hardware_settings_config.xml
+Install-000001 installed. Verified 2 changed files.
+Locked renderer verified.
+Documents matches the preset.
+Game folder matches the preset.
+1920 x 1080   /   8x MSAA   /   Gamma 0.9
+OK install / verify / reapply / restore: full upgrade
+OK install / verify / reapply / restore: 21.1 exact
+OK install / verify / reapply / restore: mixed
+OK install / verify / reapply / restore: fresh
+OK install / verify / reapply / restore: gamma only
+OK install / verify / reapply / restore: only Documents
+OK install / verify / reapply / restore: only game
+OK install / verify / reapply / restore: comments
+OK install / verify / reapply / restore: utf8-bom
+OK install / verify / reapply / restore: singlequotes
+OK install / verify / reapply / restore: 4k
+OK rejected: invalid xml
+OK rejected: no config
+OK rejected: wrong dll
+OK install / verify / reapply / restore: bad path
+OK install / verify / reapply / restore: restore tamper
+OK later edits kept
+OK rejected: blocked commit
+OK install / verify / reapply / restore: repeat stack
+OK rejected: partial backup
+OK rejected: link
+OK rejected: incorrect game
+OK modified renderer kept
+All 23 installer scenarios passed

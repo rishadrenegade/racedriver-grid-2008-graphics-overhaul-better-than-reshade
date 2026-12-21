@@ -1,0 +1,40 @@
+Racedriver - GRID (2008) Graphics Overhaul (Better than Reshade)
+
+Final 22  /  Windows PC  /  Offline  /  Graphics and lighting
+
+SHORT DESCRIPTION
+
+A GRID 2-inspired lighting overhaul for Race Driver GRID (2008). Warm sunlight, gradual exposure, material-aware reflections and crisp lamp streaks, with an automatic 1080p preset and reversible installer.
+
+ABOUT THE MOD
+
+I wanted the original GRID to have the kind of sunlight and color that made GRID 2 stand out. The part I kept coming back to was the moment you drive out from under a bridge. The light should catch your car, flare briefly and settle while you can still read the racing line.
+
+Final 22 is the Soft preset I settled on after testing daylight circuits and night streets. It runs through a local Direct3D 9 wrapper. There is no separate ReShade installation, in-game tuning menu or hotkey setup.
+
+WHAT CHANGES
+
+• Direct sunlight has a warm edge around a white core. The temporary flash rises over 280 ms.
+• Recognized paint materials retain more color under strong highlights.
+• Reflections vary by surface on supported draws. Screen-space indirect shading uses visible scene data.
+• Brake lights, lamps and sparks receive localized glow and streaks.
+• Matched foliage and terrain receive additional shading. Smoke masking depends on particle support.
+• The installer sets 1920 × 1080, 8× MSAA and game gamma 0.9.
+
+INSTALLATION
+
+Use your own Windows copy of Race Driver GRID (2008). Launch it once, save the graphics settings and close the game and launcher. Extract GRID_Final_22.zip outside the installation folder. Run GRID_Final_22.exe, choose the folder with Grid.exe and click Back up & install. Select Verify and launch the game normally.
+
+Keep GRIDFinal22_Backup. The optional GRID_Cleanup_22.zip archives previous versions outside the game folder. Undo cleanup before downgrading, then choose Restore in the main installer.
+
+REQUIREMENTS AND LIMITS
+
+The installers use .NET Framework 4.7.2 or later. The renderer needs the original 32-bit Direct3D 9 game and Windows D3DCompiler_47. The files are unsigned. Unknown d3d9.dll wrappers are left alone. Use offline.
+
+GRID controls the projected headlights. No car replacements, asset packs, physics changes, 4K texture pack, DLSS runtime or DirectX port are included. Existing track and vehicle edits stay in place. Some effects depend on compatible depth and shader matches. Native glare can fall back to smaller targets.
+
+The reference laptop has an RTX 3050 Laptop GPU with 4 GB VRAM, an i5-11400H and 16 GB RAM. The design target was 1080p at 60 FPS. A matched performance cost for the final build has not been measured. The title reflects personal visual preference. Development screenshots show different builds and may include earlier asset edits.
+
+CREDITS
+
+Created by rishadrenegade. Heavily inspired by GRID 2. Unofficial project for the original Codemasters game, developed with assistance from OpenAI tools.

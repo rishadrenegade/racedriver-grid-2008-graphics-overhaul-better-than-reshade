@@ -1,0 +1,33 @@
+x86 renderer built
+de141a0b264b28165595c4f23e46a691d1f6b8b46875b8f0a4bac91a70b6ecc5
+Locked constants, reset, idle release, live scene guards and tick wrap passed.
+Paint constants, night, unknown sky, non-car, lamps, windows, glow and all register restores passed.
+Material signatures distinguish all 5 body families from every other defined finish.
+METER OK
+COMPOSE OK
+COMPOSE COMPACT OK
+DEPTH OK
+DEPTH TRACE OK
+DEPTH TRACE COMPACT OK
+DEPTH ILLUMINATE OK
+EXTRACT OK
+SKYDAY OK
+LAMPSEED OK
+LAMPSPAN OK
+LAMPOUT OK
+SPARK OK
+SPREAD OK
+LIGHT OK
+base OK
+failed 0
+b'llvmpipe (LLVM 19.1.7, 256 bits)'
+input (0.9, 0.76, 0.26) v21 peak [1.0, 0.988, 0.63] v22 [0.928, 0.849, 0.424]
+input (0.75, 0.84, 0.99) v21 peak [0.989, 1.0, 1.0] v22 [0.83, 0.886, 0.973]
+input (0.86, 0.86, 0.86) v21 peak [1.0, 1.0, 1.0] v22 [0.897, 0.897, 0.897]
+input (0.1, 0.13, 0.22) v21 peak [0.11, 0.142, 0.241] v22 [0.11, 0.142, 0.241]
+b'llvmpipe (LLVM 19.1.7, 256 bits)'
+40 fps  first 0.0225  peak 1.0000 at 300.0 ms  at 1 s 0.4172
+60 fps  first 0.0106  peak 1.0000 at 283.3 ms  at 1 s 0.4065
+120 fps  first 0.0024  peak 1.0000 at 283.3 ms  at 1 s 0.4019
+144 fps  first 0.0018  peak 1.0000 at 284.7 ms  at 1 s 0.3999
+daylight-only trigger, night veto, stable key and reset passed

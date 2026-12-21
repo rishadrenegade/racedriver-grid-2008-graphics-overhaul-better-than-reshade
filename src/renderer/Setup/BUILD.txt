@@ -1,0 +1,18 @@
+﻿Optional source rebuild   /   GRID Final 22
+
+The ready-to-use installer already contains the renderer. End users
+do not need to build or copy anything from Source or Setup.
+
+On Linux, use a POSIX shell, Python 3, GCC with 32-bit x86 support, GNU
+binutils with the i386pe linker, sha256sum and the Roslyn C# compiler
+targeting the .NET Framework 4.7.2 reference assemblies. Point CSC at
+a wrapper that includes mscorlib, System, System.Core and System.Xml.
+
+    CSC=/absolute/path/to/csc sh Setup/build.sh
+
+The script regenerates the native call tables and HLSL header, links
+the x86 renderer, generates Setup/Payload.cs from its SHA-256, and
+embeds the DLL in GRID_Final_22.exe. No game files are needed to build.
+Source/exposure.h defines the optical constants. Source/depth.h excludes
+the stock HUD fill shader. Setup/Display.cs handles the game settings.
+The optical preset has no runtime editor or editable configuration.

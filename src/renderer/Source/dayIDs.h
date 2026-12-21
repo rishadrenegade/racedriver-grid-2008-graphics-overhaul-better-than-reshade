@@ -1,0 +1,54 @@
+// IDs from the GRID 2008 shader table. No copies of shader instructions.
+#define SKY_VS_WORDS 66
+#define SKY_VS_HASH 0x065d8d2au
+// 1 direct, 2 adds specular, 4 permits world light direction sampling.
+static const struct {U words,hash,flags;} sunPrograms[]={
+ {55,0x635ad0f5u,1}, // object_ripple_no_specular.cg.fp_cheap
+ {59,0x83bab39fu,1}, // object_lod_instanced.cg.fp_cheap
+ {67,0x464b9c63u,1}, // object_lod.cg.fp_cheap
+ {72,0x3ab4e82eu,1}, // object_simple_mesh.cg.fp_cheap
+ {78,0x660deb94u,1}, // object_simple_ao_instanced.cg.fp_cheap
+ {99,0xe5793357u,5}, // track_infield.cg.fp_cheap
+ {135,0xe43bf085u,1}, // car_basic.cg.fp_basic_cheap_ref
+ {152,0x0c3f37d3u,1}, // object_ripple_no_specular.cg.fp
+ {195,0x17baef8fu,1}, // car_basic.cg.fp_basic
+ {201,0xce3eb1c9u,1}, // car_basic.cg.fp_basic_cheap_ref_occ
+ {204,0xd14438efu,3}, // decal.cg.fp_cheap
+ {205,0x49703397u,3}, // object_animated_ripple.cg.fp
+ {206,0x71267e5cu,3}, // object_lod_instanced.cg.fp
+ {214,0x5d7b85b0u,3}, // object_lod.cg.fp
+ {219,0xafab741du,3}, // object_simple_mesh.cg.fp
+ {228,0x38f38a68u,3}, // object_simple_mesh_xfade.cg.fp
+ {239,0x0e0bb08eu,1}, // car_basic.cg.fp_dustSpecmapOcclusion
+ {243,0x02ec699au,3}, // object_simple.cg.fp
+ {249,0xc53fbb44u,3}, // object_simple_xfade.cg.fp
+ {258,0x95e07e85u,7}, // track_surface_lod.cg.fp
+ {263,0x43cc6386u,3}, // object_simple_ao.cg.fp
+ {265,0xc9ff8429u,1}, // car_basic.cg.fp_basic_cheap
+ {266,0x774f0241u,1}, // car_basic.cg.fp_reflective
+ {269,0x0e97898du,3}, // object_simple_ao_xfade.cg.fp
+ {279,0xa9dd5c37u,7}, // track_infield.cg.fp
+ {280,0x3a303666u,5}, // track_surface_simple_reflective.cg.fp
+ {292,0x1fd362f4u,3}, // object_simple_dxt5nm.cg.fp
+ {295,0x5ace9ecau,1}, // car_basic.cg.fp_basic_cheap_glass
+ {295,0xa663d0c4u,1}, // car_basic.cg.fp_dustSpecmapOcclusionNormalScratches
+ {304,0xac2f8503u,3}, // object_simple_dxt5nm_xfade.cg.fp
+ {312,0x60860ad7u,3}, // decal.cg.fp
+ {312,0xd60e20a3u,3}, // object_simple_dxt5nm_ao_instanced.cg.fp
+ {319,0xb893da5eu,1}, // car_basic.cg.fp_dustSpecmapOcclusionReflective
+ {324,0xac2f7093u,3}, // object_simple_dxt5nm_ao_xfade.cg.fp
+ {328,0x6773ce95u,7}, // track_infield_dxt5nm.cg.fp
+ {331,0x47280524u,5}, // track_surface_reflective.cg.fp
+ {333,0xc22e03b6u,3}, // decal_reflective.cg.fp
+ {333,0xcac5b180u,7}, // track_surface_simple.cg.fp
+ {362,0xe738a303u,1}, // car_basic.cg.fp_glass_windows
+ {364,0x09eb26f4u,7}, // track_infield_wsm.cg.fp
+ {365,0x3225433au,1}, // car_basic.cg.fp_dustSpecmapOcclusionReflectiveNormal
+ {382,0x88323fa7u,7}, // track_surface.cg.fp
+ {390,0xe16d6921u,1}, // car_basic.cg.fp_dustSpecmapOcclusionReflectiveNormalScratches
+ {396,0x745d1767u,1}, // car_basic.cg.fp_dustSpecmapOcclusionReflectiveNormalEmisive
+ {400,0x3f8cddf4u,1}, // car_basic.cg.fp_paintDustSpecmapOcclusionReflective
+ {443,0x9b49b63au,1}, // car_basic.cg.fp_paintDustSpecmapOcclusionReflectiveNormal
+ {468,0x72e49e94u,1}, // car_basic.cg.fp_paintDustSpecmapOcclusionReflectiveNormalScratches
+ {497,0x10ffb416u,1}, // car_basic.cg.fp_paintDustSpecmapOcclusionReflectiveNormalScratchesGlow
+};

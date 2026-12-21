@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRID 2008 · Graphics Overhaul / Comparison gallery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1013;color:#f4f3ef;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1630px;margin:auto;padding:22px 4vw 32px}header,.buttons,.meta,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:1px solid #393c41}b,.number{color:#ffcb37;font:700 12px monospace;letter-spacing:1.5px}
+h1{font:900 clamp(38px,5vw,82px)/1.02 Arial,sans-serif;letter-spacing:-.05em;margin:23px 0 8px}h2{font:700 22px/1.2 Arial;margin:0}
+a{color:inherit;text-underline-offset:4px}a:hover{color:#ffcb37}p{max-width:88ch;color:#bec4cd;margin:6px 0 18px}
+button,.download{font:650 14px system-ui;cursor:pointer;border:1px solid #41454e;border-radius:4px;padding:10px 15px;background:#1d2026;color:white;text-decoration:none}
+button[aria-pressed=true],.download{background:#ffcb37;border-color:#ffcb37;color:#121417}button:hover{border-color:#ffcb37}.download:hover{color:#121417}
+:focus-visible{outline:3px solid #a9d6ff;outline-offset:3px}nav{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}figure{margin:0;background:#181c21;border-radius:5px;overflow:hidden}figure a{display:block}img{width:100%;aspect-ratio:16/9;display:block;object-fit:contain;background:#030507}
+figcaption{padding:11px 15px;font-size:14px;display:flex;align-items:center;gap:10px}figcaption strong{font:700 12px monospace;color:#ffcb37}
+.meta{margin-top:19px}footer{font-size:13px;border-top:1px solid #393c41;padding-top:17px;margin-top:20px;color:#abb3bd}
+@media(max-width:810px){.duo{grid-template-columns:1fr}button,.download{padding:8px 11px;font-size:13px}h1{margin-top:18px}main{padding-top:15px}header{gap:8px}p{font-size:15px}}
+</style>
+<main>
+<header><b>GRID / 2008 &nbsp; • &nbsp; DEVELOPMENT ARCHIVE</b><a class="download" href="packages/GRID_Final_22.zip" download>Download Final 22 ↓</a></header>
+<h1>Graphics Overhaul</h1>
+<p>From the first color pass to the GRID 2-inspired Soft preset. Different races and cameras illustrate the design choices. These are development captures, including retired tests.</p>
+<nav id="nav" aria-label="Scenes"></nav>
+<section aria-live="polite">
+<div class="meta"><h2 id="heading"></h2><span class="number" id="count"></span></div>
+<div class="duo">
+<figure><a target="_blank" rel="noopener"><img id="a" alt=""></a><figcaption><strong>01</strong><span></span></figcaption></figure>
+<figure><a target="_blank" rel="noopener"><img id="b" alt=""></a><figcaption><strong>02</strong><span></span></figcaption></figure>
+</div>
+<p id="note" style="margin-top:15px"></p>
+</section>
+<div class="buttons"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+<footer><span>Select any image to see its original game viewport.</span><a href="docs/GALLERY.md">Capture notes</a><a href="packages/GRID_Cleanup_22.zip">Optional cleanup ↓</a></footer>
+</main>
+<script>
+const scenes=[
+["City","Finding the daylight balance","early-straight.webp","Before the wrapper · Track lighting edits","sunny-straight.webp","Light 09 period · Color pass","Look at the color of the sky, the brightness of the grandstand and the detail that remains in the shaded rear panels."],
+["Shibuya","Keeping light sources distinct","shibuya-earlier.png","Early Light 11 · Night race","shibuya-lights.webp","Later lamp and road lighting test","The goal was a bright center with a tight falloff. The separate simulated projector was eventually removed."],
+["Smoke","What disappears behind smoke?","night-road.png","Road lighting study","smoke.png","Tire smoke across the chase camera","The smoke mask depends on matching particle draws. Unrecognized particles can still show the edges of screen-space effects."],
+["Reflections","Separating depth from color","depth-preview.png","Light 10 · Depth preview","depth-color.png","Light 10.1 period · Glossy road","The gray image is a diagnostic. Road reflections in the color capture were too strong. Later builds use surface-specific weights."],
+["Circuits","Light on the track","daylight.png","Street shadows","circuit.png","Open circuit · Contact fade study","The Soft direction kept the under-car shadow and reduced extra darkening. Native shadow quality still depends on GRID."],
+["Paint","Choosing the Soft preset","sunlit-paint.webp","Early paint highlights","soft-preset.png","Accepted 21.1 tuning session","Paint trim 40, warmth 40 and a 280 ms exposure rise became part of Final 22. The tuning overlay was removed for release."],
+["Outtakes","Why the extra projector was removed","look-back.png","Overbright rear-facing headlights","shibuya-lighting-trial.png","Shibuya skyline washout","These are discarded experiments. Final 22 keeps native headlight projection and adds lens response independently."]];
+const $=id=>document.getElementById(id);let pos=0;
+scenes.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s[0];b.onclick=()=>show(i);$("nav").appendChild(b)});
+function show(i){pos=(i+scenes.length)%scenes.length;const s=scenes[pos];$("heading").textContent=s[1];$("note").textContent=s[6];
+$("count").textContent=String(pos+1).padStart(2,"0")+" / 0"+scenes.length;
+Array.from($("nav").children).forEach((el,k)=>el.setAttribute("aria-pressed",String(pos===k)));
+for(const [id,n] of [["a",2],["b",4]]){const el=$(id);el.src="media/"+s[n];el.alt=s[n+1];el.parentElement.href=el.src;el.closest("figure").querySelector("span").textContent=s[n+1]}}
+$("prev").onclick=()=>show(pos-1);$("next").onclick=()=>show(pos+1);
+document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="ArrowRight")show(pos+1);if(e.key==="ArrowLeft")show(pos-1)});show(0);
+</script></html>
