@@ -1,0 +1,47 @@
+name: Publish Final 22
+
+# Create this release once, only from the reviewed Final 22 package commit.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-final-22.yml']
+
+permissions: {}
+
+jobs:
+  release:
+    if: github.repository == 'rishadrenegade/racedriver-grid-2008-graphics-overhaul-better-than-reshade' && github.event.before == '5325bdb942698665dff1f5d9be66598d8a2c7e3b'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Retrieve the reviewed archives and verify both checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: '5325bdb942698665dff1f5d9be66598d8a2c7e3b'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in packages/GRID_Final_22.zip packages/GRID_Cleanup_22.zip packages/SHA256SUMS.txt RELEASE.md
+          do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$file?ref=$SOURCE" > "${file##*/}"
+          done
+          sha256sum --check --strict SHA256SUMS.txt
+      - name: Publish v22.0.0 and verify the public assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=v22.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'Final 22 · Locked Soft' \
+              --notes-file RELEASE.md GRID_Final_22.zip GRID_Cleanup_22.zip SHA256SUMS.txt
+          fi
+          test "$(gh release view "$tag" --json isDraft --jq '.isDraft')" = false
+          gh release download "$tag" --dir check
+          cmp SHA256SUMS.txt check/SHA256SUMS.txt
+          (cd check && sha256sum --check --strict SHA256SUMS.txt)
+          gh release view "$tag" --json url --jq '.url'
